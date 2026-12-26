@@ -11,6 +11,7 @@ Convert documents, shrink a PDF or Word file to fit an upload limit, or combine 
 | Windows 10 or 11, 64-bit Intel or AMD | [**Download for Windows**](https://github.com/vignesh28102006/OrbitConvert/releases/latest/download/OrbitConvert-Windows-x64.zip) | `Install.exe` |
 | Mac with an Apple M-series chip | [**Download for Apple silicon**](https://github.com/vignesh28102006/OrbitConvert/releases/latest/download/OrbitConvert-macOS-arm64.zip) | `Install.command` |
 | Mac with an Intel processor | [**Download for Intel Mac**](https://github.com/vignesh28102006/OrbitConvert/releases/latest/download/OrbitConvert-macOS-x86_64.zip) | `Install.command` |
+| Linux desktop, 64-bit Intel or AMD | [**Download for Linux**](https://github.com/vignesh28102006/OrbitConvert/releases/latest/download/OrbitConvert-Linux-x86_64.zip) | [Run the installer](#linux) |
 
 **Unsure which Mac you have?** Open **Apple menu → About This Mac**. Choose Apple silicon if you see an Apple M-series chip, or Intel Mac if you see an Intel processor.
 
@@ -35,9 +36,25 @@ Convert documents, shrink a PDF or Word file to fit an upload limit, or combine 
 3. Choose whether to enable automatic updates. Orbit Convert opens when setup finishes.
 4. To use it again, press **Shift + Command + G** in Finder, enter `~/Applications` and open **Orbit Convert**. You can also drag files onto the app.
 
+### Linux
+
+This build targets **Ubuntu 24.04 x86_64** and compatible Linux desktops with X11 or XWayland. Run `uname -m` to check your architecture. ARM devices and older Linux distributions are not covered by this build.
+
+1. Download the Linux ZIP and extract it. Open the folder containing `install.sh`.
+2. Right-click the folder background, choose **Open in Terminal**, and run the following command as your normal user.
+
+~~~bash
+bash install.sh
+~~~
+
+3. Type **y** to enable automatic updates or press **Enter** to leave them off.
+4. Search for **Orbit Convert** in Applications. You can also right-click a document, choose **Open With**, and select **Orbit Convert**. The installer leaves your default file associations unchanged.
+
+For Word conversions on Ubuntu, install LibreOffice Writer from App Center or run `sudo apt install libreoffice-writer`. Orbit itself installs without administrator access.
+
 ### When do I need Word or LibreOffice?
 
-PDF compression, DOCX compression, merging PDFs, and extracting PDF text to TXT or DOCX work without an office suite. To convert a Word document to PDF or include it in a merge, use desktop Microsoft Word on Windows or install [LibreOffice](https://www.libreoffice.org/download/download-libreoffice/) in the default location on Windows or in **Applications** on Mac.
+PDF compression, DOCX compression, merging PDFs, and extracting PDF text to TXT or DOCX work without an office suite. To convert a Word document to PDF or include it in a merge, use desktop Microsoft Word on Windows or install [LibreOffice](https://www.libreoffice.org/download/download-libreoffice/) in the default location on Windows, in **Applications** on Mac, or through your Linux package manager.
 
 ## How to use
 
@@ -64,7 +81,7 @@ The target is a maximum. A smaller limit can reduce image quality. If Orbit cann
 
 ### Merge documents into one PDF
 
-1. Open Orbit Convert and select multiple files using **Ctrl** on Windows or **Command** on Mac. You can also start with one file and choose **Merge → + Add**.
+1. Open Orbit Convert and select multiple files using **Ctrl** on Windows or Linux, or **Command** on Mac. You can also start with one file and choose **Merge → + Add**.
 2. Select a file and use **Up** or **Down** to change the order. **Remove** takes it out of the list without deleting the original.
 3. Click **Merge PDF**. The combined PDF is saved beside the first file in the list, with **- Merged** in its name.
 
@@ -77,6 +94,7 @@ Keep the original of any digitally signed document. Editing or converting a sign
 | I downloaded a folder of code. | Use a [download link above](#download). GitHub's **Code → Download ZIP** and **Source code** links contain the project files. |
 | I can't find Convert on Windows. | Try **Show more options → Convert**. You can always open **Orbit Convert** from Start and select files there. |
 | I can't find the app on Mac. | In Finder, press **Shift + Command + G** and enter `~/Applications/Orbit Convert.app`. |
+| The Linux menu entry is missing. | Sign out and back in, or launch `~/.local/share/OrbitDesktop/orbit-convert` from a terminal. |
 | The installer can't find a file. | Extract the whole ZIP into a fresh folder and start the installer from there. |
 | Word conversion fails. | Check that the [office suite](#when-do-i-need-word-or-libreoffice) is installed and opens the source file. |
 | A PDF has no readable text. | Check for blank pages. If the PDF is a scan, run OCR before converting it. |
@@ -92,6 +110,7 @@ Select Yes during installation to trust future releases from this repository. On
 The launcher, installer and Explorer extension are separate from the app core. Changes to those components require a fresh installation. No service runs when the app is idle. To opt out, delete the file named automatic inside the installation folder.
 
 - Windows installation folder — %LOCALAPPDATA%\OrbitDesktop
+- Linux installation folder — `~/.local/share/OrbitDesktop`
 - Mac installation folder — ~/Library/Application Support/OrbitDesktop
 
 The file current.txt selects a version folder. To roll back, close Orbit, disable updates and change current.txt to an existing earlier version such as v1.0.0. Old version folders remain available. Check update-error.txt if an update fails.
@@ -110,7 +129,7 @@ git tag v1.0.0
 git push origin v1.0.0
 ~~~
 
-3. Watch the Actions tab. When all three platforms pass, the workflow creates a public release with the three ZIPs. Send friends the repository's Releases link.
+3. Watch the Actions tab. When all four builds pass, the workflow creates a public release with four ZIPs. Send friends the repository's Releases link.
 4. For each update commit and push the changes, then repeat with a higher tag such as v1.0.1. Use a new, increasing tag every time. Do not create a release in advance. A normal commit alone does not publish.
 
 GitHub Actions embeds the repository and version. No personal token is shipped. Keep the repository public, protect tag creation, and review workflow changes before releasing. Do not rename release assets. Moving to a different repository may require reinstalling.
