@@ -31,7 +31,7 @@ Comment=Convert, compress or merge documents
 Exec="$root/orbit-convert" %F
 Icon=$root/orbit.png
 Terminal=false
-Categories=Office;Utility;
+Categories=Office;
 MimeType=application/pdf;application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/msword;application/vnd.oasis.opendocument.text;application/rtf;text/rtf;text/plain;
 EOF
 if command -v update-desktop-database >/dev/null; then
