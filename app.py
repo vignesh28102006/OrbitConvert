@@ -221,7 +221,7 @@ def size_dialog(root, src):
         return l
 
     text("Maximum file size", 16, "white")
-    text(f"Original   {size/1000:,.2f} KB   â€¢   {size/1000000:,.3f} MB")
+    text(f"Original   {size/1000:,.2f} KB   •   {size/1000000:,.3f} MB")
     row = tk.Frame(win, bg=bg)
     row.pack(fill="x", pady=12)
     field = tk.Entry(row, width=11, font=("Segoe UI", 14), relief="flat")
@@ -393,7 +393,7 @@ def merge(paths):
 
 def arrange(paths):
     root = tk.Tk()
-    root.title("Orbit Convert â€¢ Merge to PDF")
+    root.title("Orbit Convert • Merge to PDF")
     bg = "#11151f"
     root.configure(bg=bg, padx=22, pady=20)
     root.attributes("-topmost", True)
@@ -469,7 +469,7 @@ def arrange(paths):
             return messagebox.showinfo("Merge", "Add at least two files.", parent=root)
         for b in buttons:
             b.config(state="disabled")
-        buttons[-1].config(text="Mergingâ€¦")
+        buttons[-1].config(text="Merging…")
         root.protocol("WM_DELETE_WINDOW", lambda: None)
 
         def run():
@@ -484,8 +484,8 @@ def arrange(paths):
     buttons = []
     for t, fn in [
         ("+ Add", add),
-        ("â†‘ Up", lambda: move(-1)),
-        ("â†“ Down", lambda: move(1)),
+        ("↑ Up", lambda: move(-1)),
+        ("↓ Down", lambda: move(1)),
         ("Remove", lambda: move(0)),
         ("Merge PDF", start),
     ]:
@@ -512,7 +512,7 @@ def picker(src):
     root.withdraw()
     if not src:
         paths = filedialog.askopenfilenames(
-            title="Orbit Convert â€” Choose one file or several to merge",
+            title="Orbit Convert — Choose one file or several to merge",
             filetypes=[("Documents", " ".join("*." + x for x in formats))],
         )
         if len(paths) > 1:
@@ -609,11 +609,11 @@ def picker(src):
         label(
             230,
             216,
-            src.name if len(src.name) < 17 else src.stem[:10] + "â€¦" + src.suffix,
+            src.name if len(src.name) < 17 else src.stem[:10] + "…" + src.suffix,
             14,
         )
-        label(230, 245, "Workingâ€¦" if busy else "Choose action", 17, "white", "bold")
-        label(230, 275, "Please wait" if busy else "Ã—  Cancel", 13, "#b4c4df")
+        label(230, 245, "Working…" if busy else "Choose action", 17, "white", "bold")
+        label(230, 275, "Please wait" if busy else "×  Cancel", 13, "#b4c4df")
 
     def hit(e):
         for i, (a, b) in enumerate(points):
@@ -655,7 +655,7 @@ def picker(src):
                 root.destroy()
                 return
             summary = (
-                f"{src.stat().st_size/1000:,.3f} KB â†’ {r.stat().st_size/1000:,.3f} KB"
+                f"{src.stat().st_size/1000:,.3f} KB → {r.stat().st_size/1000:,.3f} KB"
                 if state[0] == "compress"
                 else "Saved beside the original"
             )
