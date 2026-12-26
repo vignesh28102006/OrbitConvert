@@ -1,3 +1,5 @@
+![Orbit Convert cover with a document and an orbital ring.](.github/assets/project-cover.jpg)
+
 # Orbit Convert
 
 Convert documents, shrink a PDF or Word file to fit an upload limit, or combine several files into one PDF. Orbit Convert processes your documents on your computer and saves a new copy beside the original.
