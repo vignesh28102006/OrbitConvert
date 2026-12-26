@@ -761,5 +761,6 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
-        messagebox.showerror("Orbit Convert", str(exc))
+        if sys.argv[1:] not in (["--desktop-test"], ["--self-test"]):
+            messagebox.showerror("Orbit Convert", str(exc))
         raise
