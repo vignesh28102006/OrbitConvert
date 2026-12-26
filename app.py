@@ -16,9 +16,20 @@ formats = {
 WINDOWS = sys.platform == "win32"
 
 
+def external_env():
+    env = os.environ.copy()
+    if sys.platform == "linux" and getattr(sys, "frozen", False):
+        env.pop("LD_LIBRARY_PATH", None)
+        if env.get("LD_LIBRARY_PATH_ORIG"):
+            env["LD_LIBRARY_PATH"] = env["LD_LIBRARY_PATH_ORIG"]
+    return env
+
+
 def open_file(path):
     if WINDOWS:
         os.startfile(path)
+    elif sys.platform == "linux":
+        subprocess.Popen(["xdg-open", str(path)], env=external_env())
     else:
         subprocess.Popen(["/usr/bin/open", str(path)])
 
@@ -37,6 +48,9 @@ def office(src, dst):
         ),
         None,
     )
+    if sys.platform == "linux":
+        import shutil
+        exe = shutil.which("libreoffice") or shutil.which("soffice")
     if not exe:
         raise ValueError(
             "Install LibreOffice to convert Word documents, or use Microsoft Word on Windows."
@@ -54,7 +68,7 @@ def office(src, dst):
             str(folder),
             str(src),
         ]
-        subprocess.run(args, check=True, timeout=180, capture_output=True)
+        subprocess.run(args, check=True, timeout=180, capture_output=True, env=external_env())
         out = folder / (src.stem + dst.suffix)
         if not out.is_file():
             raise ValueError("LibreOffice could not convert " + src.name)
@@ -699,6 +713,24 @@ def main():
     import ctypes.wintypes
     import updates
 
+    if sys.platform == "linux" and sys.argv[1:] == ["--desktop-test"]:
+        with tempfile.TemporaryDirectory() as td:
+            import docx, pymupdf
+            sample = Path(td) / "Orbit example.docx"
+            document = docx.Document()
+            document.add_paragraph("Orbit example")
+            document.save(sample)
+            pdf = convert(sample, "pdf")
+            with pymupdf.open(str(pdf)) as pages:
+                assert "Orbit example" in pages[0].get_text()
+            def verify_window(root):
+                root.update()
+                canvas = next(w for w in root.winfo_children() if isinstance(w, tk.Canvas))
+                assert canvas.winfo_viewable() and len(canvas.find_all()) > 10
+                root.destroy()
+            tk.Tk.mainloop = verify_window
+            picker(pdf)
+        return
     if sys.argv[1:] == ["--self-test"]:
         import pymupdf, docx
 

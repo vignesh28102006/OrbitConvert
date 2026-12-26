@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, macos-15, macos-15-intel]
+        os: [windows-2022, macos-15, macos-15-intel, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -22,8 +22,21 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - if: runner.os == 'Windows'
         run: python -m pip install ziglang==0.13.0
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-writer xvfb xauth desktop-file-utils tk
       - run: python -m unittest -v
       - run: python package.py
+      - name: Test Linux installer, desktop menu, DOCX conversion and circular picker
+        if: runner.os == 'Linux'
+        run: |
+          export HOME="$(mktemp -d)"
+          export XDG_DATA_HOME="$HOME/.local/share"
+          unzip -q dist/OrbitConvert-Linux-x86_64.zip -d "$HOME/test folder"
+          printf 'n\n' | bash "$HOME/test folder/install.sh"
+          desktop-file-validate "$XDG_DATA_HOME/applications/orbit-convert.desktop"
+          timeout 120 xvfb-run -a "$XDG_DATA_HOME/OrbitDesktop/orbit-convert" --desktop-test
       - uses: actions/upload-artifact@v4
         with:
           name: build-${{ matrix.os }}
@@ -46,7 +59,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          for arch in Windows-x64 macOS-arm64 macOS-x86_64; do
+          for arch in Windows-x64 macOS-arm64 macOS-x86_64 Linux-x86_64; do
             test -s "packages/OrbitConvert-$arch.zip"
           done
           gh release create "$GITHUB_REF_NAME" packages/*.zip --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --title "Orbit Convert $GITHUB_REF_NAME" --latest

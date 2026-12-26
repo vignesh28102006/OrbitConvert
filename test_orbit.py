@@ -29,7 +29,7 @@ class Tests(unittest.TestCase):
             app.compress(merged, 5)
 
     def test_update(self):
-        for platform in ("Windows-x64", "macOS-arm64", "macOS-x86_64"):
+        for platform in ("Windows-x64", "macOS-arm64", "macOS-x86_64", "Linux-x86_64"):
             root = self.root / platform
             root.mkdir()
             pointer = root / "current.txt"

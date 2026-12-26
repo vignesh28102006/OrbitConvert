@@ -9,9 +9,12 @@ def run(*args):
 
 def package():
     windows = sys.platform == "win32"
-    if not windows and sys.platform != "darwin":
-        raise SystemExit("Build on Windows x64 or macOS")
+    linux = sys.platform == "linux" and platform.machine() == "x86_64"
+    if not windows and not linux and sys.platform != "darwin":
+        raise SystemExit("Build on Windows x64, Linux x86_64 or macOS")
     target = "Windows-x64" if windows else "macOS-" + platform.machine()
+    if linux:
+        target = "Linux-x86_64"
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     tag = os.environ.get("GITHUB_REF_NAME", "v0.0.0")
     if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch":
@@ -90,6 +93,12 @@ def package():
         )
         for extra in ["Menu.pdb", "Menu.lib"]:
             (stage / "Menu" / extra).unlink(missing_ok=True)
+    elif linux:
+        for script in Path("linux").glob("*.sh"):
+            run("/bin/bash", "-n", str(script))
+            shutil.copy2(script, stage)
+            (stage / script.name).chmod(0o755)
+        shutil.copy2("windows/Menu/150.png", stage / "orbit.png")
     else:
         for f in Path("mac").glob("*"):
             shutil.copy2(f, stage)

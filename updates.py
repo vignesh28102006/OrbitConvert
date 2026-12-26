@@ -10,6 +10,8 @@ def version(s):
 
 
 def home():
+    if sys.platform == "linux":
+        return Path.home() / ".local/share/OrbitDesktop"
     base = (
         Path(os.environ["LOCALAPPDATA"])
         if sys.platform == "win32"
