@@ -1,29 +1,89 @@
 # Orbit Convert
 
-Convert documents, compress PDF and DOCX files to a size limit, and arrange multiple documents into one PDF. Files are processed locally. The updater contacts GitHub only for release information and downloads.
+Convert documents, shrink a PDF or Word file to fit an upload limit, or combine several files into one PDF. Orbit Convert processes your documents on your computer and saves a new copy beside the original.
 
-## Install from Releases
+## Download
 
-Download the ZIP for your computer from this repository's **Releases** page. Extract the entire ZIP before installing. Skip the GitHub source-code archives unless you want to develop the app.
+**Choose your computer below.** Each link downloads the latest release directly from GitHub. You don't need Python or a GitHub account.
 
-| Computer | ZIP ending | Open |
+| Computer | Download | Open after extracting |
 | --- | --- | --- |
-| Windows 10/11, x64 | Windows-x64.zip | Install.exe |
-| Apple Silicon Mac | macOS-arm64.zip | Install.command |
-| Intel Mac | macOS-x86_64.zip | Install.command |
+| Windows 10 or 11, 64-bit Intel or AMD | [**Download for Windows**](https://github.com/vignesh28102006/OrbitConvert/releases/latest/download/OrbitConvert-Windows-x64.zip) | `Install.exe` |
+| Mac with an Apple M-series chip | [**Download for Apple silicon**](https://github.com/vignesh28102006/OrbitConvert/releases/latest/download/OrbitConvert-macOS-arm64.zip) | `Install.command` |
+| Mac with an Intel processor | [**Download for Intel Mac**](https://github.com/vignesh28102006/OrbitConvert/releases/latest/download/OrbitConvert-macOS-x86_64.zip) | `Install.command` |
 
-These builds are unsigned and the Mac build is not notarized. Only install a release you trust. System policy may block installation. Python is bundled. Install [LibreOffice](https://www.libreoffice.org/download/download-libreoffice/) in Applications on Mac or the default Program Files folder on Windows for Word-format conversions. Windows uses desktop Microsoft Word when installed.
+**Unsure which Mac you have?** Open **Apple menu → About This Mac**. Choose Apple silicon if you see an Apple M-series chip, or Intel Mac if you see an Intel processor.
 
-**Windows** — Open Orbit Convert from Start or right-click a supported document and choose Convert. If Windows rejects the unsigned modern menu extension, use Show more options → Convert. In this case use Start for multi-file selection. The developer's original local prototype uses a separate menu registration.
+[Latest release and download files](https://github.com/vignesh28102006/OrbitConvert/releases/latest) · [How to use](#how-to-use) · [Troubleshooting](#troubleshooting) · [Automatic updates](#automatic-updates)
 
-**Mac** — The installer creates Orbit Convert in your user Applications folder. Launch it to select documents or drag files onto the app. Finder can also offer Open With → Other → Orbit Convert. Grant access to chosen folders if prompted.
+> **Before installing**
+> The installers are unsigned and the Mac build is not notarized. Your computer may warn you or block installation. Only install a release you trust. If a managed computer blocks it, contact your administrator.
 
-## Use
+## Installation
 
-- Pick a document to open the circular menu. Press Escape to cancel.
-- Choose Compress on a PDF or DOCX and enter a maximum in KB or MB. Auto chooses a preset. Smaller limits can reduce image quality. If the limit cannot be reached, the original stays intact.
-- Select several documents at launch, or choose Merge and add files. Reorder before saving. Copies go beside the first document. Existing files are preserved.
-- Supported inputs include PDF, DOCX, DOC, RTF, ODT and TXT. PDF conversion extracts text. Scans require OCR elsewhere. Converting or compressing can change formatting and invalidate digital signatures.
+### Windows
+
+1. Open **Downloads**, right-click the Orbit Convert ZIP and choose **Extract All → Extract**.
+2. Open the extracted folder and double-click **Install.exe**. Keep the other files in that folder during setup.
+3. Choose **Yes** for automatic updates or **No** to update manually.
+4. Open **Start → Orbit Convert** and select a document. You can also right-click a document in File Explorer and choose **Convert**. If it isn't visible, choose **Show more options → Convert**.
+
+### Mac
+
+1. Open **Downloads** in Finder and double-click the ZIP if your browser hasn't already extracted it.
+2. Open the extracted folder and double-click **Install.command**. A Terminal window opens during installation.
+3. Choose whether to enable automatic updates. Orbit Convert opens when setup finishes.
+4. To use it again, press **Shift + Command + G** in Finder, enter `~/Applications` and open **Orbit Convert**. You can also drag files onto the app.
+
+### When do I need Word or LibreOffice?
+
+PDF compression, DOCX compression, merging PDFs, and extracting PDF text to TXT or DOCX work without an office suite. To convert a Word document to PDF or include it in a merge, use desktop Microsoft Word on Windows or install [LibreOffice](https://www.libreoffice.org/download/download-libreoffice/) in the default location on Windows or in **Applications** on Mac.
+
+## How to use
+
+<img align="right" src="docs/convert-menu.png" width="230" alt="Circular menu for a PDF with Word, Text, Rich Text, OpenDoc, Compress and Merge options">
+
+### Convert a document
+
+Open one **PDF, DOCX, DOC, TXT, RTF or ODT** file. Select an output format from the circle. Press **Esc** to close it.
+
+For example, open `Report.pdf` and click **DOCX** to create `Report.docx` in the same folder. If a file with that name already exists, Orbit adds a number to the new copy.
+
+PDF conversion extracts editable text. Images and complex layouts may be lost. Scanned pages need text recognition (OCR) first.
+
+<br clear="right">
+
+### Compress a PDF or DOCX to fit an upload limit
+
+1. Open the file and choose **Compress**.
+2. For a 500 KB upload limit, enter **500** and select **KB**. For a 1.5 MB limit, enter **1.5** and select **MB**.
+3. Click **Compress** to use your limit or **Auto** to let Orbit choose a preset.
+4. Check the before-and-after sizes. The new copy has **- Compressed** in its name.
+
+The target is a maximum. A smaller limit can reduce image quality. If Orbit cannot meet your limit, it reports the smallest size it found and saves no oversized copy.
+
+### Merge documents into one PDF
+
+1. Open Orbit Convert and select multiple files using **Ctrl** on Windows or **Command** on Mac. You can also start with one file and choose **Merge → + Add**.
+2. Select a file and use **Up** or **Down** to change the order. **Remove** takes it out of the list without deleting the original.
+3. Click **Merge PDF**. The combined PDF is saved beside the first file in the list, with **- Merged** in its name.
+
+Keep the original of any digitally signed document. Editing or converting a signed file can invalidate its signature.
+
+## Troubleshooting
+
+| Problem | What to try |
+| --- | --- |
+| I downloaded a folder of code. | Use a [download link above](#download). GitHub's **Code → Download ZIP** and **Source code** links contain the project files. |
+| I can't find Convert on Windows. | Try **Show more options → Convert**. You can always open **Orbit Convert** from Start and select files there. |
+| I can't find the app on Mac. | In Finder, press **Shift + Command + G** and enter `~/Applications/Orbit Convert.app`. |
+| The installer can't find a file. | Extract the whole ZIP into a fresh folder and start the installer from there. |
+| Word conversion fails. | Check that the [office suite](#when-do-i-need-word-or-libreoffice) is installed and opens the source file. |
+| A PDF has no readable text. | Check for blank pages. If the PDF is a scan, run OCR before converting it. |
+| Compress is missing. | Compression is available for PDF and DOCX. Convert older DOC files to DOCX first. |
+
+Still stuck? [Report an issue](https://github.com/vignesh28102006/OrbitConvert/issues/new) with your operating system, Orbit version, file type and error message. Leave private documents and personal details out of public reports.
+
 
 ## Automatic updates
 
@@ -36,7 +96,9 @@ The launcher, installer and Explorer extension are separate from the app core. C
 
 The file current.txt selects a version folder. To roll back, close Orbit, disable updates and change current.txt to an existing earlier version such as v1.0.0. Old version folders remain available. Check update-error.txt if an update fails.
 
-## Publish your first release
+## For contributors
+
+### Publishing a release from your own fork
 
 Use a public GitHub repository. Upload the contents of this project including the hidden .github/workflows/release.yml file at the repository root. Using Git or GitHub Desktop preserves hidden files. Do not upload local documents, build folders or credentials.
 
@@ -53,7 +115,7 @@ git push origin v1.0.0
 
 GitHub Actions embeds the repository and version. No personal token is shipped. Keep the repository public, protect tag creation, and review workflow changes before releasing. Do not rename release assets. Moving to a different repository may require reinstalling.
 
-## Development
+### Development
 
 Use a clean Python 3.12 virtual environment with Tk. Install requirements using python -m pip install -r requirements.txt. On Windows install ziglang==0.13.0 for packaging. Run python -m unittest -v, python app.py and python package.py. Build in a fresh checkout on each OS. Local builds default to v0.0.0 without an update feed.
 
@@ -61,4 +123,4 @@ Before announcing a release, test installation, file selection, compression, mer
 
 ## License
 
-GNU AGPL version 3. See LICENSE. Uses PyMuPDF and MuPDF from Artifex, python-docx, Pillow, certifi, PyInstaller and, on Windows, pywin32. The source for each release is available under the corresponding tag.
+GNU AGPL version 3. See [LICENSE](LICENSE). Uses PyMuPDF and MuPDF from Artifex, python-docx, Pillow, certifi, PyInstaller and, on Windows, pywin32. The source for each release is available under the corresponding tag.
